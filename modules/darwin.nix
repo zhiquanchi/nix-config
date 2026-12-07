@@ -13,6 +13,9 @@ in
     warn-dirty = false;
     keep-outputs = true;
     keep-derivations = true;
+
+    # 国内加速：USTC 镜像与官方 cache 内容一致、共用签名，官方源保留作为回退
+    extra-substituters = [ "https://mirrors.ustc.edu.cn/nix-channels/store" ];
   };
 
   # 自动 GC：每周日凌晨 3 点清理 14 天前的包

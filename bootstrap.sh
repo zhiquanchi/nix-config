@@ -7,5 +7,8 @@ if ! grep -q '^experimental-features' "$HOME/.config/nix/nix.conf" 2>/dev/null; 
   echo 'experimental-features = nix-command flakes' >> "$HOME/.config/nix/nix.conf"
 fi
 
+# 首次运行还没有 nix-darwin 写的 /etc/nix/nix.conf，用 NIX_CONFIG 临时启用镜像
+export NIX_CONFIG='extra-substituters = https://mirrors.ustc.edu.cn/nix-channels/store'
+
 cd "$(dirname "$0")"
 nix run nix-darwin/master#darwin-rebuild -- switch --flake ".#chasezhideMacBook-Air"
